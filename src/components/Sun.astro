@@ -1,6 +1,9 @@
 ---
 // A sun drawn as a small neural network, after the sun on Mauryan coins. The center
 // fires, signals run out to the eight nodes, then pass around the edge.
+// Pass `text` where the sun carries meaning: it is read aloud and shown on hover.
+interface Props { text?: string }
+const { text } = Astro.props;
 type P = [number, number];
 const R = 58, SPEED = 60;
 const polar = (r: number, i: number): P => { const t = (i / 8) * Math.PI * 2 + Math.PI / 8; return [100 + r * Math.cos(t), 100 + r * Math.sin(t)]; };
@@ -10,7 +13,8 @@ const eight = [0, 1, 2, 3, 4, 5, 6, 7], ring = eight.map((i) => polar(R, i));
 const later = (s: number) => `animation-delay:${s.toFixed(2)}s`;
 const arrive = R / SPEED;
 ---
-<svg class="sun" viewBox="0 0 200 200" role="img" aria-label="A sun drawn as a small neural network, with signals moving from its center to its edge" fill="none" stroke="currentColor" stroke-linecap="round">
+<svg class="sun" viewBox="0 0 200 200" role={text ? 'img' : undefined} aria-label={text} aria-hidden={text ? undefined : 'true'} fill="none" stroke="currentColor" stroke-linecap="round">
+  {text && <title>{text}</title>}
   <g class="turn">
     <path d={eight.map((i) => line(polar(75, i), polar(92, i))).join('')} stroke-width="3.6" />
     <path d={eight.map((i) => line(ring[i], ring[(i + 1) % 8])).join('')} stroke-width="2.4" />

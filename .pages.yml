@@ -59,6 +59,7 @@ content:
       - { name: role, label: What you do, type: string }
       - { name: intro, label: Introduction, type: text }
       - { name: photo, label: Your photo, type: image }
+      - { name: symbolText, label: Meaning of the sun (alt text and hover), type: text }
       - { name: description, label: Description for search engines, type: text }
       - { name: showNetwork, label: Show the animated network, type: boolean, default: false }
       - { name: email, label: Public email (optional), type: string }

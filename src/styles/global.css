@@ -33,7 +33,7 @@ ul.projects, ul.posts { list-style: none; margin: 0; padding: 0; }
 .hero h1 { font-size: clamp(2rem, 8.2vw, 6.6rem); font-weight: 800; line-height: 1; letter-spacing: -.025em; }
 .hero p { margin-top: 18px; max-width: 40em; }
 .hero .role { font-size: clamp(1rem, 1.7vw, 1.3rem); }
-.hero .sun { width: clamp(112px, 20vw, 250px); }
+.hero .sun { pointer-events: bounding-box; width: clamp(112px, 20vw, 250px); }
 .sun .turn { transform-origin: 100px 100px; animation: turn 48s linear infinite; }
 .sun .node { transform-box: fill-box; transform-origin: center; animation: pop 3.6s ease-out infinite; }
 .sun .signal path { stroke-width: 12; stroke-dasharray: .1 999; stroke-dashoffset: 1; animation: signal 3.6s linear infinite; }
