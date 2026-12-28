@@ -1,0 +1,12 @@
+---
+interface Props { src?: string; alt?: string; n?: number; eager?: boolean }
+const { src, alt = '', n = 0, eager } = Astro.props;
+const art = [
+  '<path fill="#f0508f" d="M0 0h480v320H0z"/><circle cx="330" cy="150" r="104" fill="#ffc72c"/><path d="M0 250Q130 130 250 220t230-30v130H0z" fill="#842463"/><path d="M0 290q170-70 480-10v40H0z" fill="#3a0f3c"/>',
+  '<path fill="#5b1d5c" d="M0 0h480v320H0z"/><path d="M90 320V150a70 70 0 0 1 140 0v170z" fill="#ffc72c"/><path d="M190 320V190a90 90 0 0 1 180 0v130z" fill="#f0508f"/><path d="M270 320v-90a50 50 0 0 1 100 0v90z" fill="#fff0b8"/>',
+  '<path fill="#ffc72c" d="M0 0h480v320H0z"/><path d="M100 70l150-24 26 164-150 24z" fill="#fff"/><path d="M196 92l152 8-9 166-152-8z" fill="#f0508f"/><path d="M286 120l112 52-70 118-112-54z" fill="#3a0f3c"/>',
+];
+---
+{src
+  ? <img class="cover" src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} />
+  : <svg class="cover" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={art[n % art.length]} />}

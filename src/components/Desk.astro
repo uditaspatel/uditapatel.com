@@ -1,0 +1,44 @@
+---
+// The photo from site.json fills the window. Without one, the window shows a sunset.
+interface Props { photo?: string; name: string }
+const { photo, name } = Astro.props;
+---
+<svg class="desk" viewBox="0 0 640 560" role="img" aria-label={photo ? `Photo of ${name}, framed by an arched window above a desk` : 'A desk by an arched window, with an open notebook, a mug and a plant'} preserveAspectRatio="xMidYMax meet">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0508f"/><stop offset="1" stop-color="#ffb199"/></linearGradient>
+    <clipPath id="pane"><path d="M170 420V200a150 150 0 0 1 300 0v220z"/></clipPath>
+  </defs>
+  <path d="M146 440V200a174 174 0 0 1 348 0v240z" fill="#fff6e0"/>
+  <path d="M470 440V200A150 150 0 0 0 320 50V26a174 174 0 0 1 174 174v240z" fill="#f2dcae"/>
+  {photo ? <image href={photo} x="170" y="50" width="300" height="370" preserveAspectRatio="xMidYMid slice" clip-path="url(#pane)" /> : <Fragment>
+  <g clip-path="url(#pane)">
+    <path fill="url(#sky)" d="M170 50h300v370H170z"/>
+    <circle cx="372" cy="196" r="54" fill="#fff0b8"/>
+    <path d="M150 312q70-74 142-24t200-34v180H150z" fill="#c23a7c"/>
+    <path d="M150 354q96-60 176-14t170-22v120H150z" fill="#842463"/>
+    <path d="M150 392q110-34 340-6v60H150z" fill="#571748"/>
+    <path d="M222 150q14-14 26 0 12-14 26 0M262 182q9-9 17 0 8-9 17 0" fill="none" stroke="#3a0f3c" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M320 50v370M170 232h300" stroke="#fff6e0" stroke-width="12"/>
+  </Fragment>}
+  <path d="M126 420h388v22H126z" fill="#fff6e0"/><path d="M126 436h388v8H126z" fill="#e3c88e"/>
+  <path d="M-3000 470h6000v400h-6000z" fill="#3a0f3c"/><path d="M-3000 470h6000v12h-6000z" fill="#6a2a66"/>
+  <g>
+    <path d="M70 372q-60-60-34-142 52 50 46 138zM84 372q-14-104 40-164 32 84-20 166zM98 378q26-74 92-84-14 68-80 92z" fill="#1f7a5c"/>
+    <path d="M84 372q4-90 40-164-54 60-40 164zM70 372q-8-80-34-142-26 82 34 142z" fill="#135843"/>
+    <path d="M42 370h100l-14 106H56z" fill="#f0508f"/><path d="M104 370h38l-14 106h-30z" fill="#bd2f6b"/><path d="M34 362h116v20H34z" fill="#ff7dae"/>
+  </g>
+  <g>
+    <path d="M196 482l34-44q56-14 98 8 46-22 100-8l36 44q-72-10-134 6-64-16-134-6z" fill="#fff"/>
+    <path d="M328 446q46-22 100-8l36 44q-72-10-134 6z" fill="#f1e4f0"/>
+    <path d="M196 482q70-10 134 6 62-16 134-6v8q-72-10-134 6-64-16-134-6z" fill="#f0508f"/>
+    <path d="M238 452q38-7 74 4M230 463q42-7 80 4M222 474q46-6 86 4M346 456q36-11 70-6M346 467q40-11 80-5" fill="none" stroke="#8a5a88" stroke-width="3" stroke-linecap="round"/>
+    <path d="M388 462l74-76 12 11-73 77-17 5z" fill="#ffc72c"/><path d="M388 462l13 12-17 5z" fill="#3a0f3c"/><path d="M468 391l6 6-73 77-6-6z" fill="#d99a00"/>
+  </g>
+  <g>
+    <path d="M578 414q42-4 38 26t-44 24" fill="none" stroke="#fff6e0" stroke-width="12"/>
+    <path d="M498 400h84v60q0 24-24 24h-36q-24 0-24-24z" fill="#fff6e0"/><path d="M556 400h26v60q0 24-24 24h-12q12-8 10-24z" fill="#e3c88e"/>
+    <ellipse cx="540" cy="401" rx="42" ry="8" fill="#6b3423"/>
+    <path class="steam" d="M526 384q-12-18 0-34t0-34M552 384q-12-18 0-34t0-34" fill="none" stroke="#fff6e0" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

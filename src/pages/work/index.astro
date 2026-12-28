@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { getProjects } from '../../content';
+const projects = await getProjects();
+---
+<Base title="Work">
+  <header class="head"><h1>Work</h1></header>
+  <section class="band">{projects.length ? <ProjectList projects={projects} /> : <p>Projects are on their way.</p>}</section>
+</Base>

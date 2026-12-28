@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Desk from '../components/Desk.astro';
+import ProjectList from '../components/ProjectList.astro';
+import PostList from '../components/PostList.astro';
+import site from '../data/site.json';
+import { getPosts, getProjects } from '../content';
+const posts = (await getPosts()).slice(0, 4);
+const projects = (await getProjects()).slice(0, 3);
+---
+<Base>
+  <section class="hero">
+    <div>
+      <h1>{site.name}</h1>
+      <p class="role">{site.role}</p>
+      <p>{site.intro}</p>
+      <p class="actions"><a class="button" href="/blog/">Read the blog</a>{projects.length > 0 && <a href="/work/">See my work</a>}</p>
+    </div>
+    <Desk photo={site.photo} name={site.name} />
+  </section>
+  {projects.length > 0 && <section class="band"><div class="row"><h2>Work</h2><a href="/work/">All work</a></div><ProjectList projects={projects} /></section>}
+  {posts.length > 0 && <section class="band tint"><div class="row"><h2>Latest posts</h2><a href="/blog/">All posts</a></div><PostList posts={posts} /></section>}
+</Base>

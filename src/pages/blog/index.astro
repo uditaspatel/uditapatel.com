@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../content';
+const posts = await getPosts();
+---
+<Base title="Blog">
+  <header class="head"><h1>Blog</h1></header>
+  <section class="band">{posts.length ? <PostList posts={posts} /> : <p>The first post is on its way.</p>}</section>
+</Base>
