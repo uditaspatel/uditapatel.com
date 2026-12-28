@@ -13,7 +13,7 @@ const projects = (await getProjects()).slice(0, 3);
     <div>
       <h1>{site.name}</h1>
       <p class="role">{site.role}</p>
-      <p>{site.intro}</p>
+      {site.intro && <p>{site.intro}</p>}
       <p class="actions"><a class="button" href="/blog/">Read the blog</a>{projects.length > 0 && <a href="/work/">See my work</a>}</p>
     </div>
     <Desk photo={site.photo} name={site.name} />
