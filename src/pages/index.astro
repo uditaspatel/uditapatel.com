@@ -2,7 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Net from '../components/Net.astro';
-import Glyph from '../components/Glyph.astro';
+import Coin from '../components/Coin.astro';
 import ProjectList from '../components/ProjectList.astro';
 import PostList from '../components/PostList.astro';
 import site from '../data/site.json';
@@ -19,7 +19,7 @@ const projects = (await getProjects()).slice(0, 3);
       <p class="role">{site.role}</p>
       {site.intro && <p>{site.intro}</p>}
     </div>
-    {site.photo ? <img src={site.photo} alt={`Photo of ${site.name}`} /> : !site.showNetwork && <Glyph seed={site.name} />}
+    <div class="figures">{site.photo && <img src={site.photo} alt={`Photo of ${site.name}`} />}<Coin /></div>
   </section>
   {Text && <section class="band prose home"><Text /></section>}
   {site.showNetwork && <Net />}

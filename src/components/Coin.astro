@@ -1,0 +1,30 @@
+---
+// After the symbols punched into Mauryan silver coins (karshapanas): the sun,
+// a tree in a railing, and the three-arched hill topped with a crescent.
+const f = (v: number) => v.toFixed(1);
+const sun = { x: 66, y: 66 };
+const rays = Array.from({ length: 16 }, (_, i) => {
+  const t = (i / 16) * Math.PI * 2, long = i % 2 === 0, at = (r: number) => [sun.x + r * Math.cos(t), sun.y + r * Math.sin(t)];
+  return { long, from: at(25), to: at(long ? 41 : 36) };
+});
+// Each branch: where it leaves the trunk, how far it reaches, how much it lifts
+const branches = [[92, 23, 13], [72, 20, 13], [53, 15, 12]].flatMap(([y, w, up]) => [-1, 1].map((s) => ({ s, y, w, up })));
+const tx = 144;
+---
+<svg class="glyph coin" viewBox="0 0 200 200" role="img" aria-label="Symbols from Mauryan coins: a sun, a tree in a railing, and a three-arched hill with a crescent" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M19 9q38-6 82-3l78 1q12 1 13 13l2 70-3 84q-1 15-15 16l-76 4-79-3q-13-1-14-14L4 100l3-76Q8 11 19 9z" stroke-width="2.4" />
+  <g class="sun">
+    {rays.map(({ from, to, long }) => <path d={`M${f(from[0])} ${f(from[1])}L${f(to[0])} ${f(to[1])}`} stroke-width={long ? 3 : 2.2} />)}
+    {rays.filter((r) => r.long).map(({ to }, i) => <circle cx={f(to[0])} cy={f(to[1])} r="3.6" fill={i % 3 === 1 ? '#fff' : 'currentColor'} stroke-width="1.8" />)}
+  </g>
+  <circle cx={sun.x} cy={sun.y} r="18" />
+  <circle cx={sun.x} cy={sun.y} r="8.5" fill="currentColor" stroke="none" />
+  <path d={`M${tx} 118V34`} />
+  {branches.map(({ s, y, w, up }) => <path d={`M${tx} ${y}q${s * w * 0.75} 0 ${s * w} ${-up}`} />)}
+  {branches.map(({ s, y, w, up }, i) => <circle cx={tx + s * w} cy={y - up} r="4.6" fill={i % 3 === 1 ? '#fff' : 'currentColor'} stroke-width="1.8" />)}
+  <circle cx={tx} cy="30" r="5.4" fill="currentColor" stroke="none" />
+  <path d="M116 118h56v24h-56zM116 130h56M130 118v24M144 118v24M158 118v24" stroke-width="2.4" />
+  <path d="M38 180v-9a14 14 0 0 1 28 0v9zM66 180v-9a14 14 0 0 1 28 0v9zM52 157v-7a14 14 0 0 1 28 0v7" />
+  <path d="M56 124.5a10.5 10.5 0 0 0 20 0" />
+  <circle cx="122" cy="172" r="4.6" fill="currentColor" stroke="none" /><circle cx="144" cy="172" r="4.6" stroke-width="1.8" /><circle cx="166" cy="172" r="4.6" fill="currentColor" stroke="none" />
+</svg>
