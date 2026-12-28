@@ -29,14 +29,14 @@ ul.projects, ul.posts, .books { list-style: none; margin: 0; padding: 0; }
 .top nav a { padding: 0 12px; margin-right: -12px; }
 .top nav a:hover, .top nav a[aria-current] { background: var(--ink); color: #fff; }
 
-/* The sun rises out of the top left corner, so the home page leaves out the small one in the menu. */
-.hero { --sun: min(90vw - 162px, 200px + 18vw, 540px); display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: calc(var(--sun) * .74 - 44px) var(--gutter) 0; }
+/* The sun sits in the top left corner, so the home page leaves out the small one in the menu. */
+.hero { --sun: clamp(76px, 90vw - 220px, min(120px + 10vw, 260px)); display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: calc(var(--sun) - 28px) var(--gutter) 0; }
 body:has(main:not([hidden]) .hero) .brand { display: none; }
 body:has(main:not([hidden]) .hero) .top nav { margin-left: auto; }
 .hero h1 { font-size: clamp(2rem, 8.2vw, 6.6rem); font-weight: 800; line-height: 1; letter-spacing: -.025em; }
 .hero p { margin-top: 18px; max-width: 40em; }
 .hero .role { font-size: clamp(1rem, 1.7vw, 1.3rem); }
-.hero .sun { position: absolute; left: 0; top: 0; width: var(--sun); max-width: none; transform: translate(-22%, -26%); pointer-events: bounding-box; }
+.hero .sun { position: absolute; left: calc(var(--gutter) - var(--sun) * .03); top: 18px; width: var(--sun); pointer-events: bounding-box; }
 .sun .node { transform-box: fill-box; transform-origin: center; animation: pop 3.6s ease-out infinite; }
 .sun .signal path { stroke-width: 12; stroke-dasharray: .1 999; stroke-dashoffset: 1; animation: signal 3.6s linear infinite; }
 @keyframes pop { 0%, 18% { transform: none; } 5% { transform: scale(1.45); } }
