@@ -1,0 +1,17 @@
+---
+// Sun, plant and neural network in one figure: the sun is the bloom, its rays end
+// in nodes, and three leaves branch from the stem. After symbols on Mauryan coins.
+const f = (v: number) => v.toFixed(1);
+const rays = [0, 45, 135, 180, 225, 270, 315].map((deg) => {
+  const t = (deg * Math.PI) / 180;
+  return { hollow: deg % 90 !== 0, at: (r: number) => `${f(100 + r * Math.cos(t))} ${f(62 + r * Math.sin(t))}`, x: 100 + 43 * Math.cos(t), y: 62 + 43 * Math.sin(t) };
+});
+const leaves = [{ x: 147, y: 111, hollow: true }, { x: 54, y: 124 }, { x: 142, y: 154 }];
+---
+<svg class="sunflower" viewBox="44 8 112 206" role="img" aria-label="A sunflower drawn as a small neural network" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+  <path d={rays.map((r) => `M${r.at(14)}L${r.at(40)}`).join('')} />
+  <path d="M100 76V204M100 146C130 146 143 135 147 115M100 160C70 160 58 148 54 128M100 186C126 186 138 176 142 158" />
+  <circle cx="100" cy="62" r="14" fill="currentColor" stroke="none" />
+  {[...rays, ...leaves].map(({ x, y, hollow }) => <circle cx={f(x)} cy={f(y)} r={hollow ? 6.5 : 6} fill={hollow ? '#fff' : 'currentColor'} stroke-width="3.5" />)}
+  <circle cx="100" cy="204" r="6" fill="currentColor" stroke-width="3.5" />
+</svg>

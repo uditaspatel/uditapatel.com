@@ -30,7 +30,7 @@ const nav = [...((await getProjects()).length ? [['~/work', '/work/']] : []), ['
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
-      <a class="brand" href="/"><svg viewBox="0 0 34 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="4.6" /><path d="M13 1.4h9.2v9.2H13zM28.4 1.2l5 9.4H23.6z" /></svg>{site.name}</a>
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26" />{site.name}</a>
       <nav aria-label="Main">
         {nav.map(([label, href]) => (
           <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>
