@@ -12,7 +12,9 @@ Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and open thi
 | --- | --- |
 | Blog posts | `src/content/posts/` |
 | Portfolio | `src/content/projects/` |
+| Home page text | `src/content/pages/home.md` |
 | Introduction, photo, email, links | `src/data/site.json` |
+| Animated network, on or off | `showNetwork` in `src/data/site.json` |
 | Images | `public/uploads/` |
 | Colours and type | `src/styles/global.css` |
 

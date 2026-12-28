@@ -37,4 +37,9 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { posts, projects };
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({ title: text }),
+});
+
+export const collections = { posts, projects, pages };

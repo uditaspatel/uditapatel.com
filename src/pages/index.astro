@@ -1,10 +1,14 @@
 ---
+import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Net from '../components/Net.astro';
+import Glyph from '../components/Glyph.astro';
 import ProjectList from '../components/ProjectList.astro';
 import PostList from '../components/PostList.astro';
 import site from '../data/site.json';
 import { getPosts, getProjects } from '../content';
+const home = await getEntry('pages', 'home');
+const Text = home?.body?.trim() ? (await render(home)).Content : null;
 const posts = (await getPosts()).slice(0, 5);
 const projects = (await getProjects()).slice(0, 3);
 ---
@@ -15,9 +19,10 @@ const projects = (await getProjects()).slice(0, 3);
       <p class="role">{site.role}</p>
       {site.intro && <p>{site.intro}</p>}
     </div>
-    {site.photo && <img src={site.photo} alt={`Photo of ${site.name}`} />}
+    {site.photo ? <img src={site.photo} alt={`Photo of ${site.name}`} /> : !site.showNetwork && <Glyph seed={site.name} />}
   </section>
-  <Net />
+  {Text && <section class="band prose home"><Text /></section>}
+  {site.showNetwork && <Net />}
   {projects.length > 0 && <section class="band"><div class="row"><h2>~/work</h2><a href="/work/">All work</a></div><ProjectList projects={projects} /></section>}
   {posts.length > 0 && <section class="band"><div class="row"><h2>~/blog</h2><a href="/blog/">All posts</a></div><PostList posts={posts} /></section>}
 </Base>

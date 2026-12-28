@@ -44,6 +44,12 @@ content:
       - { name: draft, label: Draft (keep off the website), type: boolean, default: false }
       - { name: sample, label: Mark as sample, type: boolean, default: false }
       - { name: body, label: Case study, type: rich-text }
+  - name: home
+    label: Home page text
+    type: file
+    path: src/content/pages/home.md
+    fields:
+      - { name: body, label: Text, type: rich-text }
   - name: site
     label: Introduction, photo and links
     type: file
@@ -54,6 +60,7 @@ content:
       - { name: intro, label: Introduction, type: text }
       - { name: photo, label: Your photo, type: image }
       - { name: description, label: Description for search engines, type: text }
+      - { name: showNetwork, label: Show the animated network, type: boolean, default: false }
       - { name: email, label: Public email (optional), type: string }
       - name: links
         label: Links
