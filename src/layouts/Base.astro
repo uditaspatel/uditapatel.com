@@ -1,6 +1,5 @@
 ---
-import '@fontsource-variable/figtree/wght.css';
-import '@fontsource-variable/anybody/wdth.css';
+import '@fontsource-variable/martian-mono/wdth.css';
 import '../styles/global.css';
 import site from '../data/site.json';
 import { getProjects } from '../content';
@@ -10,7 +9,7 @@ const full = title ? `${title} | ${site.name}` : site.name;
 const desc = description || site.description;
 const url = new URL(Astro.url.pathname, Astro.site);
 // Work joins the menu once there is a project to show.
-const nav = [...((await getProjects()).length ? [['Work', '/work/']] : []), ['Blog', '/blog/']];
+const nav = [...((await getProjects()).length ? [['~/work', '/work/']] : []), ['~/blog', '/blog/']];
 ---
 <!doctype html>
 <html lang="en">
@@ -31,7 +30,7 @@ const nav = [...((await getProjects()).length ? [['Work', '/work/']] : []), ['Bl
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
-      <a class="brand" href="/">{site.name}</a>
+      <a class="brand" href="/"><svg viewBox="0 0 34 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="4.6" /><path d="M13 1.4h9.2v9.2H13zM28.4 1.2l5 9.4H23.6z" /></svg>{site.name}</a>
       <nav aria-label="Main">
         {nav.map(([label, href]) => (
           <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>
@@ -40,7 +39,7 @@ const nav = [...((await getProjects()).length ? [['Work', '/work/']] : []), ['Bl
     </header>
     <main id="main"><slot /></main>
     <footer>
-      <p class="brand">{site.name}</p>
+      <p>{site.name}</p>
       <div>
         {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
         {(site.links as { label: string; url: string }[] ?? []).map((l) => <a href={l.url}>{l.label}</a>)}

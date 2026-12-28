@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Glyph from './Glyph.astro';
 import { formatDate } from '../content';
 interface Props { posts: CollectionEntry<'posts'>[] }
 const { posts } = Astro.props;
@@ -8,8 +9,9 @@ const { posts } = Astro.props;
   {posts.map((p) => (
     <li>
       <a href={`/blog/${p.id}/`}>
-        <p class="meta"><time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date)}</time>{p.data.sample && ' · Sample'}</p>
+        <Glyph seed={p.id} />
         <div><h3>{p.data.title}</h3>{p.data.summary && <p>{p.data.summary}</p>}</div>
+        <p class="meta"><time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date)}</time>{p.data.sample && ' · Sample'}</p>
       </a>
     </li>
   ))}

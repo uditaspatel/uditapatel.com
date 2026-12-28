@@ -1,0 +1,13 @@
+<section class="net" data-net aria-label="A small language model you can type to">
+  <canvas role="img" aria-label="Animated diagram of a neural network. Ten letters feed a circle of 48 units, then a square of 48 units, then a triangle of 27 possible next letters."></canvas>
+  <form>
+    <label for="net-in">&gt;<span class="sr">Type some words</span></label>
+    <input id="net-in" value="to be or not " maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    <button type="button">Pause</button>
+  </form>
+  <ol aria-label="Most likely next letters">
+    {[0, 1, 2, 3, 4].map(() => <li data-bar><b>_</b><i></i><span>0%</span></li>)}
+  </ol>
+  <p>This is a real language model, just a very small one. Its 7,779 parameters learned from Shakespeare to guess the next letter, and it runs in your browser. Type to feed it. An underscore stands for a space.</p>
+</section>
+<script>import '../scripts/net';</script>
