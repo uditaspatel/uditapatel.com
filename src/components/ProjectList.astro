@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Glyph from './Glyph.astro';
+import Sun from './Sun.astro';
 interface Props { projects: CollectionEntry<'projects'>[] }
 const { projects } = Astro.props;
 ---
@@ -8,7 +8,7 @@ const { projects } = Astro.props;
   {projects.map((p) => (
     <li>
       <a href={`/work/${p.id}/`}>
-        {p.data.cover ? <img src={p.data.cover} alt={p.data.coverAlt ?? ''} loading="lazy" /> : <Glyph seed={p.id} />}
+        {p.data.cover ? <img src={p.data.cover} alt={p.data.coverAlt ?? ''} loading="lazy" /> : <Sun />}
         <h3>{p.data.title}</h3>
         {p.data.summary && <p>{p.data.summary}</p>}
         <p class="meta">{[p.data.year, p.data.role, p.data.sample && 'Sample'].filter(Boolean).join(' · ')}</p>

@@ -33,7 +33,7 @@ ul.projects, ul.posts { list-style: none; margin: 0; padding: 0; }
 .hero h1 { font-size: clamp(2rem, 8.2vw, 6.6rem); font-weight: 800; line-height: 1; letter-spacing: -.025em; }
 .hero p { margin-top: 18px; max-width: 40em; }
 .hero .role { font-size: clamp(1rem, 1.7vw, 1.3rem); }
-.sun { width: clamp(112px, 20vw, 250px); }
+.hero .sun { width: clamp(112px, 20vw, 250px); }
 .sun .turn { transform-origin: 100px 100px; animation: turn 48s linear infinite; }
 .sun .node { transform-box: fill-box; transform-origin: center; animation: pop 3.6s ease-out infinite; }
 .sun .signal path { stroke-width: 12; stroke-dasharray: .1 999; stroke-dashoffset: 1; animation: signal 3.6s linear infinite; }
@@ -61,7 +61,7 @@ ul.projects, ul.posts { list-style: none; margin: 0; padding: 0; }
 .net p { max-width: 62ch; font-size: 14px; }
 
 .head { padding: clamp(28px, 6vw, 80px) var(--gutter) 0; max-width: calc(var(--gutter) * 2 + 60rem); }
-.head > .glyph { width: 120px; margin: 0 0 24px -4px; display: block; }
+.head > .sun { width: 120px; margin: 0 0 24px -4px; display: block; }
 .head p { max-width: 58ch; margin-top: 18px; font-size: 1.05rem; }
 .head .meta { font-size: .9rem; }
 .actions { display: flex; }
@@ -72,15 +72,17 @@ ul.projects, ul.posts { list-style: none; margin: 0; padding: 0; }
 
 .posts li { border-top: 2px solid var(--ink); }
 .posts a { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 6px 28px; padding: 18px 0; text-decoration: none; }
-.posts .glyph { width: 76px; transition: transform .6s; }
-.posts a:hover .glyph { transform: rotate(60deg); }
+/* In lists the suns rest until their row is pointed at. */
+.posts .sun { width: 76px; }
+:is(.posts, .projects) a:not(:hover, :focus-visible) .sun :is(.turn, .node, .signal path) { animation-play-state: paused; }
+:is(.posts, .projects) a:not(:hover, :focus-visible) .signal { visibility: hidden; }
 .posts a:hover h3, .projects a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
 .posts h3 + p { margin-top: 4px; }
 
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 32px 28px; }
 .projects a { display: block; text-decoration: none; }
-.projects a > img, .projects .glyph { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 2px solid var(--ink); margin-bottom: 16px; }
-.projects .glyph { padding: 20px; }
+.projects a > img, .projects .sun { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 2px solid var(--ink); margin-bottom: 16px; }
+.projects .sun { padding: 20px; }
 .projects p { margin-top: 6px; }
 
 .prose { max-width: calc(var(--gutter) * 2 + 66ch); }
@@ -103,14 +105,14 @@ footer div { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 footer div a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (min-width: 900px) {
-  .head:has(> .glyph) { max-width: none; min-height: 340px; padding-right: calc(var(--gutter) + 340px); position: relative; }
-  .head > .glyph { position: absolute; right: var(--gutter); top: 24px; width: 290px; }
+  .head:has(> .sun) { max-width: none; min-height: 340px; padding-right: calc(var(--gutter) + 340px); position: relative; }
+  .head > .sun { position: absolute; right: var(--gutter); top: 24px; width: 290px; }
 }
 @media (max-width: 640px) {
   .net { grid-template-columns: minmax(0, 1fr); }
   .net canvas { height: 470px; }
   .net button { min-width: 0; padding: 0 12px; }
   .posts a { grid-template-columns: 56px minmax(0, 1fr); gap: 4px 18px; align-items: start; }
-  .posts .glyph { width: 56px; grid-row: span 2; }
+  .posts .sun { width: 56px; grid-row: span 2; }
 }
-@media (prefers-reduced-motion: reduce) { .cursor, .sun * { animation: none !important; } .signal { display: none; } .posts .glyph, .net li i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cursor, .sun * { animation: none !important; } .signal { display: none; } .net li i { transition: none; } }
