@@ -1,10 +1,14 @@
 ---
 import '@fontsource-variable/martian-mono/wdth.css';
 import '../styles/global.css';
+import { createHash } from 'node:crypto';
+import iconSource from '../../public/favicon.svg?raw';
 import site from '../data/site.json';
 import { getProjects } from '../content';
 interface Props { title?: string; description?: string; image?: string; article?: boolean }
 const { title, description, image, article } = Astro.props;
+// The address changes with the drawing, so browsers never show an old saved icon.
+const icon = `/favicon.svg?v=${createHash('md5').update(iconSource).digest('hex').slice(0, 8)}`;
 const full = title ? `${title} | ${site.name}` : site.name;
 const desc = description || site.description;
 const url = new URL(Astro.url.pathname, Astro.site);
@@ -19,7 +23,7 @@ const nav = [...((await getProjects()).length ? [['~/work', '/work/']] : []), ['
     <title>{full}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={url} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={icon} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <meta property="og:title" content={title ?? site.name} />
     <meta property="og:description" content={desc} />
@@ -30,7 +34,7 @@ const nav = [...((await getProjects()).length ? [['~/work', '/work/']] : []), ['
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
-      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26" />{site.name}</a>
+      <a class="brand" href="/"><img src={icon} alt="" width="26" height="26" />{site.name}</a>
       <nav aria-label="Main">
         {nav.map(([label, href]) => (
           <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>
