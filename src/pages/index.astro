@@ -24,5 +24,5 @@ const projects = (await getProjects()).slice(0, 3);
   {Text && <section class="band prose home"><Text /></section>}
   {site.showNetwork && <Net />}
   {projects.length > 0 && <section class="band"><div class="row"><h2>~/work</h2><a href="/work/">All work</a></div><ProjectList projects={projects} /></section>}
-  {posts.length > 0 && <section class="band"><div class="row"><h2>~/blog</h2><a href="/blog/">All posts</a></div><PostList posts={posts} /></section>}
+  {posts.length > 0 && <section class="band"><div class="row"><h2>~/writing</h2><a href="/writing/">All posts</a></div><PostList posts={posts} /></section>}
 </Base>

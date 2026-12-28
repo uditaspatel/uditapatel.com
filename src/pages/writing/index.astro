@@ -4,7 +4,7 @@ import PostList from '../../components/PostList.astro';
 import { getPosts } from '../../content';
 const posts = await getPosts();
 ---
-<Base title="Blog">
-  <header class="head"><h1>~/blog</h1></header>
+<Base title="Writing">
+  <header class="head"><h1>~/writing</h1></header>
   <section class="band">{posts.length ? <PostList posts={posts} /> : <p>The first post is on its way.</p>}</section>
 </Base>

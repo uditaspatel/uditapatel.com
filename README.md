@@ -1,6 +1,6 @@
 # uditapatel.com
 
-Portfolio and blog, built with [Astro](https://astro.build) and published by GitHub Pages.
+Portfolio and writing, built with [Astro](https://astro.build) and published by GitHub Pages.
 
 ## Edit in the browser
 
@@ -10,7 +10,7 @@ Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and open thi
 
 | What | Where |
 | --- | --- |
-| Blog posts | `src/content/posts/` |
+| Writing | `src/content/posts/` |
 | Bookshelf | `src/data/books.json` |
 | Portfolio | `src/content/projects/` |
 | Home page text | `src/content/pages/home.md` |

@@ -4,7 +4,7 @@ media:
   output: /uploads
 content:
   - name: posts
-    label: Blog posts
+    label: Writing
     type: collection
     path: src/content/posts
     subfolders: false

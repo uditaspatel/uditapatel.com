@@ -13,7 +13,7 @@ const full = title ? `${title} | ${site.name}` : site.name;
 const desc = description || site.description;
 const url = new URL(Astro.url.pathname, Astro.site);
 // Work joins the menu once there is a project to show.
-const nav = [...((await getProjects()).length ? [['~/work', '/work/']] : []), ['~/blog', '/blog/'], ['~/bookshelf', '/bookshelf/']];
+const nav = [...((await getProjects()).length ? [['~/work', '/work/']] : []), ['~/writing', '/writing/'], ['~/bookshelf', '/bookshelf/']];
 ---
 <!doctype html>
 <html lang="en">

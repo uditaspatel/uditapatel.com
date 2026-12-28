@@ -11,7 +11,7 @@ This is a sample post. It shows the styles that are ready for you to use.
 
 ## Headings break up a long read
 
-A paragraph can hold **bold text**, *italic text* and [links to other pages](/blog/). Lines stay short enough to read comfortably on any screen.
+A paragraph can hold **bold text**, *italic text* and [links to other pages](/writing/). Lines stay short enough to read comfortably on any screen.
 
 - Lists are good for short, parallel points
 - They can be bulleted or numbered
