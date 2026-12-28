@@ -33,13 +33,13 @@ ul.projects, ul.posts { list-style: none; margin: 0; padding: 0; }
 .hero h1 { font-size: clamp(2rem, 8.2vw, 6.6rem); font-weight: 800; line-height: 1; letter-spacing: -.025em; }
 .hero p { margin-top: 18px; max-width: 40em; }
 .hero .role { font-size: clamp(1rem, 1.7vw, 1.3rem); }
-.sunflower { width: clamp(104px, 16vw, 200px); }
-.sunflower .turn { transform-origin: 100px 58px; animation: turn 48s linear infinite; }
-.sunflower .node { transform-box: fill-box; transform-origin: center; animation: pop 4.2s ease-out infinite; }
-.sunflower .signal path { stroke-width: 11; stroke-dasharray: .1 999; stroke-dashoffset: 1; animation: signal 4.2s linear infinite; }
+.sun { width: clamp(112px, 20vw, 250px); }
+.sun .turn { transform-origin: 100px 100px; animation: turn 48s linear infinite; }
+.sun .node { transform-box: fill-box; transform-origin: center; animation: pop 3.6s ease-out infinite; }
+.sun .signal path { stroke-width: 12; stroke-dasharray: .1 999; stroke-dashoffset: 1; animation: signal 3.6s linear infinite; }
 @keyframes turn { to { transform: rotate(1turn); } }
 @keyframes pop { 0%, 18% { transform: none; } 5% { transform: scale(1.45); } }
-@keyframes signal { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -336; } }
+@keyframes signal { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -216; } }
 .figures { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 20px; flex: none; max-width: 50%; }
 .home { padding-bottom: 0; }
 .hero img { width: clamp(84px, 14vw, 180px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid var(--ink); }
@@ -113,4 +113,4 @@ footer div a { display: inline-flex; align-items: center; min-height: 44px; }
   .posts a { grid-template-columns: 56px minmax(0, 1fr); gap: 4px 18px; align-items: start; }
   .posts .glyph { width: 56px; grid-row: span 2; }
 }
-@media (prefers-reduced-motion: reduce) { .cursor, .sunflower * { animation: none !important; } .signal { display: none; } .posts .glyph, .net li i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cursor, .sun * { animation: none !important; } .signal { display: none; } .posts .glyph, .net li i { transition: none; } }
