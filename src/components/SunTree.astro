@@ -1,0 +1,46 @@
+---
+// One neural network in the shape of two symbols from Mauryan coins. Signals enter at
+// the roots, climb the trunk, spread through the branches and reach the sun.
+type P = [number, number];
+const roots: P[] = [35, 65, 95, 125, 155, 185].map((x) => [x, 268]);
+const soil: P[] = [[74, 242], [110, 242], [146, 242]];
+const trunk: P[] = [[110, 212]], fork: P[] = [[110, 188]];
+const boughs: P[] = [[62, 172], [92, 166], [128, 166], [158, 172]];
+const leaves: P[] = [[17, 112], [41, 130], [73, 139], [110, 142], [147, 139], [179, 130], [203, 112]];
+const heart: P = [110, 58];
+const ring = (n: number, r: number, turn = 0): P[] =>
+  Array.from({ length: n }, (_, i) => { const t = turn + (i / n) * Math.PI * 2 + Math.PI / 2; return [heart[0] + r * Math.cos(t), heart[1] + r * Math.sin(t)]; });
+const inner = ring(8, 17), outer = ring(16, 36), rays = ring(16, 50);
+const f = (v: number) => v.toFixed(1);
+const dist = (a: P, b: P) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const near = (a: P, bs: P[], n: number) => [...bs].sort((x, y) => dist(a, x) - dist(a, y)).slice(0, n);
+const all = (as: P[], bs: P[]) => as.flatMap((a) => bs.map((b) => [a, b]));
+const curve = ([a, b]: P[]) => { const m = (a[1] + b[1]) / 2; return `M${f(a[0])} ${f(a[1])}C${f(a[0])} ${f(m)} ${f(b[0])} ${f(m)} ${f(b[0])} ${f(b[1])}`; };
+const line = ([a, b]: P[]) => `M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}`;
+const thin = [...all(roots, soil), ...all(boughs, leaves)].map(curve)
+  .concat(leaves.flatMap((a) => near([a[0], a[1] - 9], outer, 3).map((b) => line([a, b]))))
+  .concat(inner.flatMap((a) => near(a, outer, 5).map((b) => line([a, b]))));
+const thick = [...all(soil, trunk), ...all(trunk, fork), ...all(fork, boughs)].map(curve);
+const signals = [[0, 0, 0, 0], [5, 2, 3, 6], [2, 1, 1, 2], [3, 1, 2, 4], [1, 0, 1, 3], [4, 2, 3, 5]].map(([r, s, b, l]) => {
+  const stops: P[] = [roots[r], soil[s], trunk[0], fork[0], boughs[b], leaves[l], near(leaves[l], outer, 1)[0], heart];
+  return stops.slice(1).map((p, i) => (i < 5 ? curve([stops[i], p]) : line([stops[i], p]))).map((d, i) => (i ? d.replace(/^M[^CL]+/, '') : d)).join('');
+});
+const dots = [
+  ...soil.map((p) => [p, 4]), [trunk[0], 5.2], [fork[0], 5.2], ...boughs.map((p) => [p, 4.4]),   ...inner.map((p) => [p, 2.6]), ...outer.map((p) => [p, 3.2]),
+] as [P, number][];
+// Pointed leaves, tilted outward from the trunk, with small pairs lower down the stem
+const leaf = (x: number, y: number, tilt: number, k = 1) => `translate(${f(x)} ${f(y)}) rotate(${tilt}) scale(${k})`;
+const foliage = [...leaves.map(([x, y], i) => leaf(x, y, (i - 3) * 15)), leaf(108, 200, -62, 0.8), leaf(112, 200, 62, 0.8)];
+const hollow = (i: number) => i % 3 === 1;
+---
+<svg class="glyph suntree" viewBox="0 0 220 278" role="img" aria-label="A neural network drawn as a tree growing toward a sun, after symbols on Mauryan coins" fill="none" stroke="currentColor" stroke-linecap="round">
+  <path d={thin.join('')} stroke-width=".7" />
+  <path d={thick.join('')} stroke-width="1.8" />
+  <path d={inner.map((p) => line([heart, p])).join('')} stroke-width="1.2" />
+  <path d={outer.map((p, i) => line([p, i % 2 ? [p[0] + (rays[i][0] - p[0]) * 0.75, p[1] + (rays[i][1] - p[1]) * 0.75] : rays[i]])).filter((_, i) => i > 2 && i < 14).join('')} stroke-width="1.8" />
+  <g class="signals" stroke-width="2.6">{signals.map((d, i) => <path d={d} pathLength="100" style={`animation-delay:${-i * 1.1}s`} />)}</g>
+  <circle cx={heart[0]} cy={heart[1]} r="7.5" fill="currentColor" stroke="none" />
+  {dots.map(([[x, y], r], i) => <circle cx={f(x)} cy={f(y)} r={r} fill={hollow(i) ? '#fff' : 'currentColor'} stroke-width="1.6" />)}
+  {foliage.map((t, i) => <path transform={t} d="M0 5C-8.5-1-5.5-9.5 0-17 5.5-9.5 8.5-1 0 5z" fill={hollow(i) ? '#fff' : 'currentColor'} stroke-width="1.6" stroke-linejoin="round" />)}
+  {roots.map(([x, y], i) => <rect x={x - 4.5} y={y - 4.5} width="9" height="9" fill={hollow(i) ? '#fff' : 'currentColor'} stroke-width="1.6" />)}
+</svg>
