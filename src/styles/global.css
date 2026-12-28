@@ -17,7 +17,7 @@ a { color: inherit; text-underline-offset: .25em; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 ::selection { background: var(--ink); color: #fff; }
 img, svg { max-width: 100%; }
-ul.projects, ul.posts { list-style: none; margin: 0; padding: 0; }
+ul.projects, ul.posts, .books { list-style: none; margin: 0; padding: 0; }
 .meta { font-size: .87rem; }
 .sr, .skip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip:focus { width: auto; height: auto; clip-path: none; left: 12px; top: 12px; z-index: 1; background: var(--ink); color: #fff; padding: 10px; }
@@ -77,6 +77,10 @@ ul.projects, ul.posts { list-style: none; margin: 0; padding: 0; }
 .posts a:hover h3, .projects a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
 .posts h3 + p { margin-top: 4px; }
 
+.books li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 28px; border-top: 2px solid var(--ink); padding: 18px 0; }
+.books h2 { font-size: 1.15rem; line-height: 1.4; }
+.books h2 + p { margin-top: 4px; max-width: 62ch; }
+
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 32px 28px; }
 .projects a { display: block; text-decoration: none; }
 .projects a > img, .projects .sun { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 2px solid var(--ink); margin-bottom: 16px; }
@@ -107,10 +111,14 @@ footer div a { display: inline-flex; align-items: center; min-height: 44px; }
   .head > .sun { position: absolute; right: var(--gutter); top: 24px; width: 290px; }
 }
 @media (max-width: 640px) {
+  .top { column-gap: 8px; }
+  .top nav { gap: 10px; margin-left: -8px; }
+  .top nav a { padding: 0 8px; margin-right: -8px; }
   .net { grid-template-columns: minmax(0, 1fr); }
   .net canvas { height: 470px; }
   .net button { min-width: 0; padding: 0 12px; }
   .posts a { grid-template-columns: 56px minmax(0, 1fr); gap: 4px 18px; align-items: start; }
   .posts .sun { width: 56px; grid-row: span 2; }
+  .books li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .cursor, .sun * { animation: none !important; } .signal { display: none; } .net li i { transition: none; } }

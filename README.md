@@ -11,6 +11,7 @@ Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and open thi
 | What | Where |
 | --- | --- |
 | Blog posts | `src/content/posts/` |
+| Bookshelf | `src/data/books.json` |
 | Portfolio | `src/content/projects/` |
 | Home page text | `src/content/pages/home.md` |
 | Introduction, photo, email, links | `src/data/site.json` |

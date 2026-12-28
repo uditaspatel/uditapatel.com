@@ -44,6 +44,20 @@ content:
       - { name: draft, label: Draft (keep off the website), type: boolean, default: false }
       - { name: sample, label: Mark as sample, type: boolean, default: false }
       - { name: body, label: Case study, type: rich-text }
+  - name: books
+    label: Bookshelf
+    type: file
+    path: src/data/books.json
+    fields:
+      - name: books
+        label: Books (shown in this order)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: author, label: Author, type: string }
+          - { name: note, label: Why you liked it, type: text }
+          - { name: link, label: Link (optional), type: string }
   - name: home
     label: Home page text
     type: file
