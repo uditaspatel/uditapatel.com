@@ -18,6 +18,9 @@
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 'Figtree Variable', system-ui, sans-serif; overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1 0 auto; }
+/* With no posts yet, let the desk run straight into the footer. */
+main:has(> .hero:last-child) { flex: none; }
+main:has(> .hero:last-child) + footer { flex: 1 0 auto; align-items: flex-end; }
 h1, h2, h3, .brand { font-family: 'Anybody Variable', 'Arial Black', sans-serif; font-stretch: 125%; font-weight: 800; line-height: 1.08; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
 h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); }
 h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
