@@ -14,12 +14,13 @@ const projects = (await getProjects()).slice(0, 3);
 ---
 <Base>
   <section class="hero">
+    <Sun text={site.symbolText} />
     <div>
       <h1>{site.name}<span class="cursor" aria-hidden="true"></span></h1>
       <p class="role">{site.role}</p>
       {site.intro && <p>{site.intro}</p>}
     </div>
-    <div class="figures">{site.photo && <img src={site.photo} alt={`Photo of ${site.name}`} />}<Sun text={site.symbolText} /></div>
+    {site.photo && <img src={site.photo} alt={`Photo of ${site.name}`} />}
   </section>
   {Text && <section class="band prose home"><Text /></section>}
   {site.showNetwork && <Net />}
