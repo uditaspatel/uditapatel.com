@@ -34,10 +34,8 @@ ul.projects, ul.posts { list-style: none; margin: 0; padding: 0; }
 .hero p { margin-top: 18px; max-width: 40em; }
 .hero .role { font-size: clamp(1rem, 1.7vw, 1.3rem); }
 .hero .sun { pointer-events: bounding-box; width: clamp(112px, 20vw, 250px); }
-.sun .turn { transform-origin: 100px 100px; animation: turn 48s linear infinite; }
 .sun .node { transform-box: fill-box; transform-origin: center; animation: pop 3.6s ease-out infinite; }
 .sun .signal path { stroke-width: 12; stroke-dasharray: .1 999; stroke-dashoffset: 1; animation: signal 3.6s linear infinite; }
-@keyframes turn { to { transform: rotate(1turn); } }
 @keyframes pop { 0%, 18% { transform: none; } 5% { transform: scale(1.45); } }
 @keyframes signal { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -216; } }
 .figures { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 20px; flex: none; max-width: 50%; }
@@ -74,7 +72,7 @@ ul.projects, ul.posts { list-style: none; margin: 0; padding: 0; }
 .posts a { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 6px 28px; padding: 18px 0; text-decoration: none; }
 /* In lists the suns rest until their row is pointed at. */
 .posts .sun { width: 76px; }
-:is(.posts, .projects) a:not(:hover, :focus-visible) .sun :is(.turn, .node, .signal path) { animation-play-state: paused; }
+:is(.posts, .projects) a:not(:hover, :focus-visible) .sun :is(.node, .signal path) { animation-play-state: paused; }
 :is(.posts, .projects) a:not(:hover, :focus-visible) .signal { visibility: hidden; }
 .posts a:hover h3, .projects a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
 .posts h3 + p { margin-top: 4px; }
