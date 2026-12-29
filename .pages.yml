@@ -84,4 +84,4 @@ content:
         fields:
           - { name: label, label: Label, type: string }
           - { name: url, label: Address, type: string }
-          - { name: button, label: Button text under your name (optional), type: string }
+          - { name: top, label: Text beside the sun (leave empty to show it only at the bottom), type: string }

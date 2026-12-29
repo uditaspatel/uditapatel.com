@@ -33,6 +33,10 @@ ul.projects, ul.posts, .books { list-style: none; margin: 0; padding: 0; }
 .hero { --sun: clamp(76px, 90vw - 220px, min(120px + 10vw, 260px)); display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: calc(var(--sun) - 28px) var(--gutter) 0; }
 body:has(main:not([hidden]) .hero) .brand { display: none; }
 body:has(main:not([hidden]) .hero) .top nav { margin-left: auto; }
+/* Links stacked beside the sun. */
+.hero .beside { position: absolute; z-index: 1; left: calc(var(--gutter) + var(--sun) + 28px); top: 18px; height: var(--sun); display: flex; flex-direction: column; justify-content: center; align-items: start; }
+.hero .beside a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-thickness: 1px; }
+.hero .beside a:first-child { font-weight: 700; text-decoration-thickness: 2px; }
 .hero h1 { font-size: clamp(2rem, 8.2vw, 6.6rem); font-weight: 800; line-height: 1; letter-spacing: -.025em; }
 .hero p { margin-top: 18px; max-width: 40em; }
 .hero .role { font-size: clamp(1rem, 1.7vw, 1.3rem); }
@@ -64,11 +68,8 @@ body:has(main:not([hidden]) .hero) .top nav { margin-left: auto; }
 .head > .sun { width: 120px; margin: 0 0 24px -4px; display: block; }
 .head p { max-width: 58ch; margin-top: 18px; font-size: 1.05rem; }
 .head .meta { font-size: .9rem; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero .actions { margin-top: 24px; }
-.button { display: inline-flex; align-items: center; min-height: 48px; background: var(--ink); color: #fff; padding: 0 20px; border: 2px solid var(--ink); text-decoration: none; }
-.button + .button { background: #fff; color: var(--ink); }
-.button:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.actions { display: flex; }
+.button { display: inline-flex; align-items: center; min-height: 48px; background: var(--ink); color: #fff; padding: 0 20px; text-decoration: none; }
 
 .band { padding: clamp(32px, 5vw, 64px) var(--gutter); }
 .row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; }
@@ -117,8 +118,9 @@ footer div a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 @media (max-width: 640px) {
   .top { column-gap: 8px; }
-  .hero .actions { gap: 8px; }
-  .hero .button { padding: 0 12px; }
+  .hero { padding-top: max(var(--sun) - 28px, 74px); }
+  .hero .beside { top: 56px; height: auto; left: calc(var(--gutter) + var(--sun) + 12px); }
+  .hero .beside a { min-height: 36px; }
   .top nav { gap: 10px; margin-left: -8px; }
   .top nav a { padding: 0 8px; margin-right: -8px; }
   .net { grid-template-columns: minmax(0, 1fr); }

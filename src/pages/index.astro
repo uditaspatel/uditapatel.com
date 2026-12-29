@@ -10,17 +10,17 @@ import { getPosts, getProjects } from '../content';
 const home = await getEntry('pages', 'home');
 const Text = home?.body?.trim() ? (await render(home)).Content : null;
 const posts = (await getPosts()).slice(0, 5);
-const buttons = (site.links as { url: string; button?: string }[]).filter((l) => l.button);
+const topLinks = (site.links as { url: string; top?: string | null }[]).filter((l) => l.top);
 const projects = (await getProjects()).slice(0, 3);
 ---
 <Base>
   <section class="hero">
     <Sun text={site.symbolText} />
+    {topLinks.length > 0 && <div class="beside">{topLinks.map((l) => <a href={l.url}>{l.top}</a>)}</div>}
     <div>
       <h1>{site.name}<span class="cursor" aria-hidden="true"></span></h1>
       <p class="role">{site.role}</p>
       {site.intro && <p>{site.intro}</p>}
-      {buttons.length > 0 && <div class="actions">{buttons.map((l) => <a class="button" href={l.url}>{l.button}</a>)}</div>}
     </div>
     {site.photo && <img src={site.photo} alt={`Photo of ${site.name}`} />}
   </section>

@@ -9,12 +9,12 @@
     {
       "label": "X (Twitter)",
       "url": "https://x.com/udita_patel",
-      "button": "Follow me on X"
+      "top": "Follow me on X"
     },
     {
       "label": "Google Scholar",
       "url": "https://scholar.google.com/citations?user=lMp_sa0AAAAJ&hl=en",
-      "button": "Google Scholar"
+      "top": "Google Scholar"
     }
   ],
   "showNetwork": false,
