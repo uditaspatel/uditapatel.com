@@ -7,12 +7,14 @@
   "email": "",
   "links": [
     {
-      "label": "Google Scholar",
-      "url": "https://scholar.google.com/citations?user=lMp_sa0AAAAJ&hl=en"
+      "label": "X (Twitter)",
+      "url": "https://x.com/udita_patel",
+      "button": "Follow me on X"
     },
     {
-      "label": "X (Twitter)",
-      "url": "https://x.com/udita_patel"
+      "label": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=lMp_sa0AAAAJ&hl=en",
+      "button": "Google Scholar"
     }
   ],
   "showNetwork": false,
