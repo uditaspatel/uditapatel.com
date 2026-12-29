@@ -33,8 +33,9 @@ ul.projects, ul.posts, .books { list-style: none; margin: 0; padding: 0; }
 .hero { --sun: clamp(76px, 90vw - 220px, min(120px + 10vw, 260px)); display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: calc(var(--sun) - 28px) var(--gutter) 0; }
 body:has(main:not([hidden]) .hero) .brand { display: none; }
 body:has(main:not([hidden]) .hero) .top nav { margin-left: auto; }
-/* Icon links stacked to the left of the sun: in the margin when it is wide enough, otherwise the sun moves over. */
-.hero .beside { position: absolute; z-index: 1; left: calc(var(--gutter) - 54px); top: 18px; height: var(--sun); display: flex; flex-direction: column; justify-content: center; }
+/* Icon links stacked to the left of the sun. On wide screens they get a margin of their own and the whole home page
+   lines up to the right of it. On phones only the sun moves over. */
+.hero .beside { position: absolute; z-index: 1; left: calc(var(--gutter) - 11px); top: 18px; height: var(--sun); display: flex; flex-direction: column; justify-content: center; }
 .hero .beside a { display: grid; place-items: center; width: 44px; height: 44px; }
 .hero .beside a:hover { background: var(--ink); color: #fff; }
 .hero h1 { font-size: clamp(2rem, 8.2vw, 6.6rem); font-weight: 800; line-height: 1; letter-spacing: -.025em; }
@@ -93,7 +94,7 @@ body:has(main:not([hidden]) .hero) .top nav { margin-left: auto; }
 .projects .sun { padding: 20px; }
 .projects p { margin-top: 6px; }
 
-.prose { max-width: calc(var(--gutter) * 2 + 66ch); }
+.prose { max-width: calc(var(--gutter) * 2 + var(--rail, 0px) + 66ch); }
 .prose > * + * { margin-top: 1.2em; }
 .prose img { display: block; height: auto; }
 .prose h2 { margin-top: 2em; }
@@ -116,12 +117,14 @@ footer div a { display: inline-flex; align-items: center; min-height: 44px; }
   .head:has(> .sun) { max-width: none; min-height: 340px; padding-right: calc(var(--gutter) + 340px); position: relative; }
   .head > .sun { position: absolute; right: var(--gutter); top: 24px; width: 290px; }
 }
-@media (max-width: 1100px) {
-  .hero:has(.beside) { --sun: clamp(60px, 90vw - 258px, min(120px + 10vw, 260px)); padding-top: max(var(--sun) - 28px, 62px); }
-  .hero .beside { left: calc(var(--gutter) - 11px); }
-  .hero .sun:has(+ .beside) { --shift: 38px; }
+@media (min-width: 641px) {
+  main:has(.beside) { --rail: clamp(56px, 6vw, 84px); }
+  main:has(.beside) > * { padding-left: calc(var(--gutter) + var(--rail)); }
+  main:has(.beside) .sun { --shift: var(--rail); }
 }
 @media (max-width: 640px) {
+  .hero:has(.beside) { --sun: clamp(60px, 90vw - 258px, 184px); padding-top: max(var(--sun) - 28px, 62px); }
+  .hero .sun:has(+ .beside) { --shift: 38px; }
   .top { column-gap: 8px; }
   .top nav { gap: 10px; margin-left: -8px; }
   .top nav a { padding: 0 8px; margin-right: -8px; }
