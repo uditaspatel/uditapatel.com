@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Net from '../components/Net.astro';
+import Icon from '../components/Icon.astro';
 import Sun from '../components/Sun.astro';
 import ProjectList from '../components/ProjectList.astro';
 import PostList from '../components/PostList.astro';
@@ -10,13 +11,13 @@ import { getPosts, getProjects } from '../content';
 const home = await getEntry('pages', 'home');
 const Text = home?.body?.trim() ? (await render(home)).Content : null;
 const posts = (await getPosts()).slice(0, 5);
-const topLinks = (site.links as { url: string; top?: string | null }[]).filter((l) => l.top);
+const iconLinks = (site.links as { label: string; url: string; icon?: string | null }[]).filter((l) => l.icon);
 const projects = (await getProjects()).slice(0, 3);
 ---
 <Base>
   <section class="hero">
     <Sun text={site.symbolText} />
-    {topLinks.length > 0 && <div class="beside">{topLinks.map((l) => <a href={l.url}>{l.top}</a>)}</div>}
+    {iconLinks.length > 0 && <div class="beside">{iconLinks.map((l) => <a href={l.url} aria-label={l.label} title={l.label}><Icon name={l.icon!} /></a>)}</div>}
     <div>
       <h1>{site.name}<span class="cursor" aria-hidden="true"></span></h1>
       <p class="role">{site.role}</p>

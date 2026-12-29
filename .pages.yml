@@ -84,4 +84,4 @@ content:
         fields:
           - { name: label, label: Label, type: string }
           - { name: url, label: Address, type: string }
-          - { name: top, label: Text beside the sun (leave empty to show it only at the bottom), type: string }
+          - { name: icon, label: Icon beside the sun (optional), type: select, options: { values: [x, scholar] } }
