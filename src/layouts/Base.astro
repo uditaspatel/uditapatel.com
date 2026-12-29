@@ -3,7 +3,6 @@ import '@fontsource-variable/martian-mono/wdth.css';
 import '../styles/global.css';
 import { createHash } from 'node:crypto';
 import iconSource from '../../public/favicon.svg?raw';
-import books from '../data/books.json';
 import site from '../data/site.json';
 import { getProjects } from '../content';
 interface Props { title?: string; description?: string; image?: string; article?: boolean }
@@ -13,8 +12,8 @@ const icon = `/favicon.svg?v=${createHash('md5').update(iconSource).digest('hex'
 const full = title ? `${title} | ${site.name}` : site.name;
 const desc = description || site.description;
 const url = new URL(Astro.url.pathname, Astro.site);
-// Work and the bookshelf join the menu once they have something to show.
-const nav = [...((await getProjects()).length ? [['~/work', '/work/']] : []), ['~/writing', '/writing/'], ...(books.books?.length ? [['~/bookshelf', '/bookshelf/']] : [])];
+// Work joins the menu once there is a project to show.
+const nav = [...((await getProjects()).length ? [['~/work', '/work/']] : []), ['~/writing', '/writing/'], ['~/bookshelf', '/bookshelf/']];
 ---
 <!doctype html>
 <html lang="en">

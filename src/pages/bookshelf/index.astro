@@ -2,20 +2,18 @@
 import Base from '../../layouts/Base.astro';
 import data from '../../data/books.json';
 interface Book { title: string; author?: string | null; note?: string | null; link?: string | null }
-// The page and its menu link appear once there is a book to show.
-export const getStaticPaths = () => (data.books?.length ? [{ params: { page: undefined } }] : []);
-const books: Book[] = data.books;
+const books: Book[] = data.books ?? [];
 ---
 <Base title="Bookshelf">
   <header class="head"><h1>~/bookshelf</h1></header>
   <section class="band">
-    <ul class="books">
+    {books.length ? <ul class="books">
       {books.map((b) => (
         <li>
           <div><h2>{b.link ? <a href={b.link}>{b.title}</a> : b.title}</h2>{b.note && <p>{b.note}</p>}</div>
           {b.author && <p class="meta">{b.author}</p>}
         </li>
       ))}
-    </ul>
+    </ul> : <p>The first books are on their way.</p>}
   </section>
 </Base>
