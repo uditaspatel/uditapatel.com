@@ -5,7 +5,16 @@
   "description": "Udita Patel is a senior applied scientist at Amazon.",
   "photo": "",
   "email": "",
-  "links": [],
+  "links": [
+    {
+      "label": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=lMp_sa0AAAAJ&hl=en"
+    },
+    {
+      "label": "X (Twitter)",
+      "url": "https://x.com/udita_patel"
+    }
+  ],
   "showNetwork": false,
   "symbolText": "My name means the rising sun. This one is borrowed from the sun found in old Indian Mauryan coins and redrawn as a small neural network."
 }
